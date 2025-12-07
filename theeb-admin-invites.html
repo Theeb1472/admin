@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>لوحة الأدمن | THEEB Invites</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- خط كايرو -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --accent: #f97316;
+      --bg: #020617;
+      --card-bg: #020617;
+      --text-main: #e5e7eb;
+      --text-soft: #9ca3af;
+      --text-muted: #6b7280;
+      --danger: #f87171;
+      --success: #22c55e;
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 16px 40px rgba(15, 23, 42, 0.9);
+      --transition: 0.22s ease;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.25), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(236, 72, 153, 0.22), transparent 55%),
+        radial-gradient(circle at 50% 120%, rgba(45, 212, 191, 0.16), #020617 70%);
+      color: var(--text-main);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px;
+    }
+
+    .container {
+      width: min(480px, 100%);
+    }
+
+    .card {
+      background: radial-gradient(circle at top, #020617 0, #020617 40%, #020617 100%);
+      border-radius: 26px;
+      padding: 18px 18px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset-inline-end: -40px;
+      top: -60px;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.7), transparent 65%);
+      filter: blur(32px);
+      opacity: 0.7;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: -60px;
+      bottom: -60px;
+      width: 200px;
+      height: 160px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.7), transparent 60%);
+      filter: blur(34px);
+      opacity: 0.7;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: radial-gradient(circle at top left, #1f2937, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.9);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo span:last-child {
+      color: var(--accent);
+    }
+
+    .title {
+      margin-top: 10px;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
+
+    .badge-warning {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(248, 250, 252, 0.16);
+      font-size: 0.74rem;
+      color: #fbbf24;
+      margin-bottom: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border var(--transition), box-shadow var(--transition),
+        background var(--transition), transform var(--transition);
+    }
+
+    .input::placeholder {
+      color: #4b5563;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.7),
+        0 10px 26px rgba(15, 23, 42, 0.95);
+      background: #020617;
+      transform: translateY(-1px);
+    }
+
+    .helper-text {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .error-text {
+      font-size: 0.76rem;
+      color: var(--danger);
+      margin-top: 4px;
+    }
+
+    .success-text {
+      font-size: 0.78rem;
+      color: var(--success);
+      margin-top: 4px;
+    }
+
+    .btn {
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background var(--transition), box-shadow var(--transition),
+        transform var(--transition), filter var(--transition);
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 0 0, #f97316, transparent 55%),
+        linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #f9fafb;
+      box-shadow: 0 14px 30px rgba(79, 70, 229, 0.9);
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 38px rgba(79, 70, 229, 1);
+      filter: brightness(1.04);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-soft);
+      padding-inline: 12px;
+      font-size: 0.8rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(15, 23, 42, 1);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .row > div {
+      flex: 1;
+    }
+
+    .divider {
+      margin: 10px 0;
+      border-top: 1px dashed rgba(75, 85, 99, 0.8);
+    }
+
+    .top-right-note {
+      position: absolute;
+      inset-inline-end: 14px;
+      top: 12px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .top-right-note span {
+      color: #fbbf24;
+    }
+
+    .status-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .status-chip {
+      border-radius: var(--radius-pill);
+      padding: 3px 8px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background var(--transition), border var(--transition),
+        transform var(--transition), box-shadow var(--transition), color var(--transition);
+    }
+
+    .status-chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: block;
+    }
+
+    .chip-audition .dot { background: #f59e0b; }
+    .chip-accepted .dot { background: #22c55e; }
+    .chip-eligible .dot { background: #0ea5e9; }
+    .chip-not_eligible .dot { background: #ef4444; }
+
+    .status-chip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.95);
+      border-color: rgba(129, 140, 248, 0.9);
+      color: #e5e7eb;
+    }
+
+    .status-chip.active {
+      border-color: var(--accent);
+      background: radial-gradient(circle at top, rgba(248, 250, 252, 0.08), transparent 65%),
+        rgba(15, 23, 42, 0.98);
+      color: #e5e7eb;
+    }
+
+    .small-muted {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .login-error {
+      font-size: 0.78rem;
+      color: var(--danger);
+      margin-top: 6px;
+    }
+
+    .login-success {
+      font-size: 0.78rem;
+      color: var(--success);
+      margin-top: 6px;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        border-radius: 22px;
+        padding: 16px 14px 12px;
+      }
+      .title {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- شاشة تسجيل الدخول للأدمن -->
+    <div id="login-card" class="card">
+      <div class="card-inner">
+        <div class="logo">
+          <span>THEEB</span>
+          <span>ADMIN</span>
+        </div>
+
+        <div class="title">دخول الأدمن</div>
+        <p class="subtitle">
+          هذه الصفحة مخصّصة فقط للمسؤول لإضافة المدعوين وتحديث حالاتهم في Google Sheets.
+        </p>
+
+        <div class="badge-warning">
+          <span>⚠️</span>
+          <span>الحماية هنا بسيطة (فرونت إند فقط) — مناسبة للاستخدام الداخلي.</span>
+        </div>
+
+        <div class="form-group" style="margin-top: 10px;">
+          <label for="admin-password">كلمة سر الأدمن</label>
+          <input
+            id="admin-password"
+            class="input"
+            type="password"
+            placeholder="أدخل كلمة السر للدخول"
+          />
+          <div class="helper-text">
+            ⚙️ يمكنك تغيير كلمة السر من الكود نفسه (ثابت في الجافاسكريبت).
+          </div>
+        </div>
+
+        <button id="login-btn" class="btn btn-primary" type="button">
+          <span>دخول اللوحة</span>
+        </button>
+
+        <div id="login-msg" class="login-error" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- لوحة الأدمن الرئيسية -->
+    <div id="admin-card" class="card" style="display:none; margin-top: 12px;">
+      <div class="top-right-note">
+        وضع الأدمن <span>مفتوح</span>
+      </div>
+      <div class="card-inner">
+        <div class="logo">
+          <span>THEEB</span>
+          <span>ADMIN</span>
+        </div>
+
+        <div class="title">إضافة / تحديث مدعو</div>
+        <p class="subtitle">
+          أدخل بيانات الدعوة كما تظهر في النظام، ليتم حفظها في نفس Google Sheet
+          المرتبط بحدث دعوة الأصدقاء.
+        </p>
+
+        <div class="badge-warning">
+          <span>🔐</span>
+          <span>لا تشارك رابط هذه الصفحة أو كلمة السر مع المذيعين.</span>
+        </div>
+
+        <form
+          id="admin-form"
+          method="POST"
+          action="https://script.google.com/macros/s/AKfycbwws8kOBAARwVt2_b-yv3RkSepB1ZrEHrhFqBTN3Ty8sYT5HDxwEuNOKU2eEn59GZ_c/exec"
+          target="hidden_iframe_admin"
+        >
+          <!-- نوع العملية -->
+          <input type="hidden" name="action" value="saveInvitedUser" />
+
+          <div class="divider"></div>
+
+          <div class="form-group">
+            <label for="inviter-id-input">ID الداعي (المذيع صاحب الكود)</label>
+            <input
+              id="inviter-id-input"
+              name="inviterId"
+              class="input"
+              type="text"
+              placeholder="مثال: THEEB-01"
+              required
+            />
+            <div class="helper-text">
+              يجب أن يطابق الـ ID المستخدم في صفحة المذيع (نفس الحقل الذي يولّد منه الكود).
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="invite-code-input">كود الدعوة</label>
+            <input
+              id="invite-code-input"
+              name="inviteCode"
+              class="input"
+              type="text"
+              placeholder="مثال: THEEB-01_INVITE"
+              required
+            />
+            <div class="helper-text">
+              يمكنك نسخه من Google Sheets أو من صفحة المذيع مباشرة.
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="invited-id-input">ID المدعو</label>
+              <input
+                id="invited-id-input"
+                name="invitedId"
+                class="input"
+                type="text"
+                placeholder="مثال: NEW_HOST_01"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="invited-status-select">حالة المدعو</label>
+              <select
+                id="invited-status-select"
+                name="invitedStatus"
+                class="select"
+                required
+              >
+                <option value="audition">قيد الأوديشن</option>
+                <option value="accepted">مقبول</option>
+                <option value="eligible">مؤهل للمكافأة</option>
+                <option value="not_eligible">غير مؤهل</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="status-chips">
+            <div class="status-chip chip-audition" data-status="audition">
+              <span class="dot"></span>
+              <span>قيد الأوديشن</span>
+            </div>
+            <div class="status-chip chip-accepted" data-status="accepted">
+              <span class="dot"></span>
+              <span>مقبول</span>
+            </div>
+            <div class="status-chip chip-eligible" data-status="eligible">
+              <span class="dot"></span>
+              <span>مؤهل للمكافأة</span>
+            </div>
+            <div class="status-chip chip-not_eligible" data-status="not_eligible">
+              <span class="dot"></span>
+              <span>غير مؤهل</span>
+            </div>
+          </div>
+
+          <div class="small-muted">
+            ✅ يمكنك الرجوع للشيت للتأكد أن البيانات تُحفظ في الأعمدة الصحيحة
+            (inviterId, inviteCode, invitedId, invitedStatus).
+          </div>
+
+          <button id="save-btn" class="btn btn-primary" type="submit">
+            <span>حفظ في Google Sheets</span>
+          </button>
+
+          <div class="row" style="margin-top: 8px;">
+            <div>
+              <button id="clear-btn" class="btn btn-secondary" type="button">
+                مسح الحقول
+              </button>
+            </div>
+          </div>
+
+          <div id="form-msg" class="success-text" style="display:none;"></div>
+        </form>
+
+        <p class="small-muted">
+          ℹ️ يفضّل أن يتم تعديل حالة المدعو (مؤهل/غير مؤهل) بعد التأكد من:
+          اجتياز الأوديشن + 31 ساعة بث + عدم وجود مخالفات.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- iframe مخفي علشان الفورم ما يفتحش صفحة جديدة -->
+  <iframe name="hidden_iframe_admin" style="display:none;"></iframe>
+
+  <script>
+    // 🛡️ كلمة سر الأدمن (غيّرها زي ما تحب)
+    const ADMIN_PASSWORD = "Ahmed277";
+
+    const loginCard = document.getElementById("login-card");
+    const adminCard = document.getElementById("admin-card");
+    const loginBtn = document.getElementById("login-btn");
+    const loginInput = document.getElementById("admin-password");
+    const loginMsg = document.getElementById("login-msg");
+
+    const adminForm = document.getElementById("admin-form");
+    const inviterIdInput = document.getElementById("inviter-id-input");
+    const inviteCodeInput = document.getElementById("invite-code-input");
+    const invitedIdInput = document.getElementById("invited-id-input");
+    const invitedStatusSelect = document.getElementById("invited-status-select");
+    const saveBtn = document.getElementById("save-btn");
+    const clearBtn = document.getElementById("clear-btn");
+    const formMsg = document.getElementById("form-msg");
+
+    const statusChips = document.querySelectorAll(".status-chip");
+
+    function setAdminLoggedIn() {
+      try {
+        localStorage.setItem("theeb_admin_authenticated", "1");
+      } catch (e) {}
+    }
+
+    function isAdminLoggedIn() {
+      try {
+        return localStorage.getItem("theeb_admin_authenticated") === "1";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function showAdminPanel() {
+      loginCard.style.display = "none";
+      adminCard.style.display = "block";
+    }
+
+    function showLoginPanel() {
+      adminCard.style.display = "none";
+      loginCard.style.display = "block";
+    }
+
+    loginBtn.addEventListener("click", () => {
+      const value = (loginInput.value || "").trim();
+      loginMsg.style.display = "none";
+      loginMsg.textContent = "";
+
+      if (!value) {
+        loginMsg.textContent = "من فضلك أدخل كلمة السر.";
+        loginMsg.className = "login-error";
+        loginMsg.style.display = "block";
+        return;
+      }
+
+      if (value === ADMIN_PASSWORD) {
+        setAdminLoggedIn();
+        showAdminPanel();
+        loginInput.value = "";
+      } else {
+        loginMsg.textContent = "كلمة السر غير صحيحة.";
+        loginMsg.className = "login-error";
+        loginMsg.style.display = "block";
+      }
+    });
+
+    // Enter key on password field
+    loginInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        loginBtn.click();
+      }
+    });
+
+    // تفعيل الشيب الخاص بالحالة عند الضغط
+    statusChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const status = chip.getAttribute("data-status");
+        invitedStatusSelect.value = status;
+
+        statusChips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+      });
+    });
+
+    // لما المستخدم يغير الحالة من الـ select، نحدّث الشيب
+    invitedStatusSelect.addEventListener("change", () => {
+      const status = invitedStatusSelect.value;
+      statusChips.forEach((chip) => {
+        chip.classList.toggle("active", chip.getAttribute("data-status") === status);
+      });
+    });
+
+    clearBtn.addEventListener("click", () => {
+      inviterIdInput.value = "";
+      inviteCodeInput.value = "";
+      invitedIdInput.value = "";
+      invitedStatusSelect.value = "audition";
+      statusChips.forEach((c) => c.classList.remove("active"));
+      document
+        .querySelector('.status-chip[data-status="audition"]')
+        .classList.add("active");
+      formMsg.style.display = "none";
+      formMsg.textContent = "";
+    });
+
+    adminForm.addEventListener("submit", () => {
+      formMsg.style.display = "none";
+      formMsg.textContent = "";
+      saveBtn.disabled = true;
+      saveBtn.textContent = "جاري الحفظ...";
+
+      setTimeout(() => {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "حفظ في Google Sheets";
+        formMsg.textContent = "✅ تم إرسال البيانات إلى Google Sheets (تحقّق من الشيت).";
+        formMsg.className = "success-text";
+        formMsg.style.display = "block";
+      }, 800);
+    });
+
+    // عند تحميل الصفحة
+    document.addEventListener("DOMContentLoaded", () => {
+      if (isAdminLoggedIn()) {
+        showAdminPanel();
+      } else {
+        showLoginPanel();
+      }
+
+      // تفعيل الشيب الافتراضي
+      const defaultChip = document.querySelector(
+        '.status-chip[data-status="audition"]'
+      );
+      if (defaultChip) {
+        defaultChip.classList.add("active");
+      }
+    });
+  </script>
+</body>
+</html>
